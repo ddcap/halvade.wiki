@@ -28,7 +28,7 @@ For both a local Hadoop cluster and Amazon EMR there are scripts where you chang
 **-chr** STR	| Chromosomes. This options sets the chromosomes to be used during the pipeline. The string contains all chromosomes that need to be used separated by “,”.  Halvade will calculate region size based on the sizes of the given chromosomes. 
 **-cov** INT	| Coverage. This option sets the coverage of the input over the entire genome. This will be used to estimate the optimal region sizes per chromosome. 
 **-exome**	| Exome. This enables the exome seq pipeline and the string points to the location of a bed file for this exome sample. This bed file will be used to select regions of interest for GATK to increase the overall performance.
-**-g**	| Genotyper. With this option Halvade will use the UnifiedGenotyper tool from GATK instead of the HaplotypeCaller tool, which is used by default. This is an older variant caller but has the advantage of multithreaded which makes it faster.
+**-hc**	| HaplotypeCaller. With this option Halvade will use the HaplotypeCaller tool from GATK instead of the UnifiedGenotyper tool, which is used by default. This is the newer variant caller which is slower but more accurate.
 **-id** STR	| Read Group ID. This string sets the Read Group ID which will be used when adding Read Group information to the intermediate results. [GROUP1]
 **-J** STR	| Java. This string sets the location of the Java v1.7 binary, this file should be present on every node in the cluster. If this is not set Halvade with use the default Java which should be v1.7 or newer. 
 **-justalign**	| Just align. This option is used to only align the data, primarily for testing purposes. The aligned reads are written to the output folder set with the –O option.
