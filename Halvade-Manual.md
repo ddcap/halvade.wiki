@@ -39,8 +39,8 @@ For both a local Hadoop cluster and Amazon EMR there are scripts where you chang
 **-pu** STR	| Read Group Platform Unit. This string sets the Read Group Platform Unit which will be used when adding Read Group information to the intermediate results. [UNIT1]
 **-r**	| Region size. This sets the region size to be used to split the data for the reduce phase. Halvade will attempt to optimize this and this option should only be used in cases where a different reference is used where the chromosome sizes are very small. 
 **-rjvm**	| Reuse JVM. Some version of Hadoop allow the reuse of Java Virtual Machines, this should be set if this is the case. This will allow BWA to exist through several map tasks and share the same BWA instance and give a performance increase.
-**-scc** INT	| stand_call_conf. The value of this option will be used for the stand_call_conf when calling the GATK Variant Caller (HaplotypeCaller by default).
-**-sec** INT	| stand_emit_conf. The value of this option will be used for the stand_emit_conf when calling the GATK Variant Caller (HaplotypeCaller by default).
+**-scc** INT	| stand_call_conf. The value of this option will be used for the stand_call_conf when calling the GATK Variant Caller (UnifiedGenotyper by default).
+**-sec** INT	| stand_emit_conf. The value of this option will be used for the stand_emit_conf when calling the GATK Variant Caller (UnifiedGenotyper by default).
 **-s**  	| Single-end reads. This option sets the input to be single-ended reads. By default Halvade reads in paired-end interleaved FASTQ files. 
 **-sm** STR	| Read Group Sample Name. This string sets the Read Group Sample Name which will be used when adding Read Group information to the intermediate results. [SAMPLE1]
 **-tmp**  STR	| Temporary directory. This string gives the location where intermediate files will be stored. This should be on a local disk for every node for optimal performance. 
