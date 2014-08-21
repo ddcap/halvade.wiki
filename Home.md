@@ -5,11 +5,12 @@ Halvade
 ***
 Hadoop Aligner & Variant Detection
 
-## Getting started
+### Getting started
 
 To run the program a script has been added, this reads configuration from two files:
 * halvade.conf - contains configuration for the cluster / amazon EMR
 * halvade_run.conf - a list of options for a DNA seq run
+
 For details on the options see the manual [here](Halvade-Manual).
 Run runHalvade.py once all options are set and wait until completion.
 For amazon you need to install the Amazon EMR command line interface (instructions from [Amazon](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-cli-install.html)). 
