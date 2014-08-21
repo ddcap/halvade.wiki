@@ -27,7 +27,7 @@ For both a local Hadoop cluster and Amazon EMR there are scripts where you chang
 **-bwamem**	| BWA mem. With this option Halvade will use BWA mem to perform the alignment in the map phase. By default Halvade will use BWA aln & sampe to do the alignment. 
 **-chr** STR	| Chromosomes. This options sets the chromosomes to be used during the pipeline. The string contains all chromosomes that need to be used separated by “,”.  Halvade will calculate region size based on the sizes of the given chromosomes. 
 **-cov** INT	| Coverage. This option sets the coverage of the input over the entire genome. This will be used to estimate the optimal region sizes per chromosome. 
-**-exome**	| Exome. This enables the exome seq pipeline and the string points to the location of a bed file for this exome sample. This bed file will be used to select regions of interest for GATK to increase the overall performance.
+**-exome** STR	| Exome. This enables the exome seq pipeline and the string points to the location of a bed file for this exome sample. This bed file will be used to select regions of interest for GATK to increase the overall performance.
 **-hc**	| HaplotypeCaller. With this option Halvade will use the HaplotypeCaller tool from GATK instead of the UnifiedGenotyper tool, which is used by default. This is the newer variant caller which is slower but more accurate.
 **-id** STR	| Read Group ID. This string sets the Read Group ID which will be used when adding Read Group information to the intermediate results. [GROUP1]
 **-J** STR	| Java. This string sets the location of the Java v1.7 binary, this file should be present on every node in the cluster. If this is not set Halvade with use the default Java which should be v1.7 or newer. 
@@ -37,7 +37,7 @@ For both a local Hadoop cluster and Amazon EMR there are scripts where you chang
 **-P**	| Picard. Use Picard in the preprocessing steps, by default elPrep is used which is a more efficient execution of the algorithms called in Picard. This however requires less memory and can be useful on some clusters.
 **-pl** STR	| Read Group Platform. This string sets the Read Group Platform which will be used when adding Read Group information to the intermediate results. [ILLUMINA] 
 **-pu** STR	| Read Group Platform Unit. This string sets the Read Group Platform Unit which will be used when adding Read Group information to the intermediate results. [UNIT1]
-**-r**	| Region size. This sets the region size to be used to split the data for the reduce phase. Halvade will attempt to optimize this and this option should only be used in cases where a different reference is used where the chromosome sizes are very small. 
+**-r** INT	| Region size. This sets the region size to be used to split the data for the reduce phase. Halvade will attempt to optimize this and this option should only be used in cases where a different reference is used where the chromosome sizes are very small. 
 **-rjvm**	| Reuse JVM. Some version of Hadoop allow the reuse of Java Virtual Machines, this should be set if this is the case. This will allow BWA to exist through several map tasks and share the same BWA instance and give a performance increase.
 **-scc** INT	| stand_call_conf. The value of this option will be used for the stand_call_conf when calling the GATK Variant Caller (UnifiedGenotyper by default).
 **-sec** INT	| stand_emit_conf. The value of this option will be used for the stand_emit_conf when calling the GATK Variant Caller (UnifiedGenotyper by default).
