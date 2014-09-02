@@ -1,7 +1,10 @@
 #Welcome to the Halvade wiki!
 
 ##Getting started
+### Preprocessing
+To preprocess the input data (paired-end FASTQ files) a tool is provided with Halvade. This tool, HalvadeUploader.jar, will preprocess the input data and upload it onto HDFS or S3 depending on the output directory. For more information on how to run the preprocessing tool, [go here] (Halvade-Manual#preprocessing).
 
+### Main script
 To run the program a script has been added, this reads configuration from two files:
 * _halvade.conf_ - contains configuration for the cluster ([details here](#local-cluster)) / amazon EMR ([details here](#amazon-emr))
 * _halvade_run.conf_ - a list of options for a DNA seq run ([details here](Halvade-Manual))
