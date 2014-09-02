@@ -1,4 +1,4 @@
-#Welcome to the halvade wiki!
+#Welcome to the Halvade wiki!
 
 ##Getting started
 
