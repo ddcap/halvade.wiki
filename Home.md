@@ -3,7 +3,7 @@
 ##Getting started
 
 To run the program a script has been added, this reads configuration from two files:
-* _halvade.conf_ - contains configuration for the cluster ([details here](###Local cluster)) / amazon EMR ([details here](###Amazon EMR))
+* _halvade.conf_ - contains configuration for the cluster ([details here](#Local-cluster)) / amazon EMR ([details here](#Amazon-EMR))
 * _halvade_run.conf_ - a list of options for a DNA seq run ([details here](Halvade-Manual))
 
 To set an option, remove the `#` before the line and add an argument (between` "..."` if option is a string) if necessary.
