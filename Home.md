@@ -14,11 +14,11 @@ After all options are set, run **runHalvade.py** and wait until completion.
 
 ###Local cluster
 To configure a cluster the options in _halvade.conf_ need to be set, for a local cluster this is:
-* _nodes_: sets he number of nodes in the cluster
-* _vcores_: sets the number of threads that can run on each node
-* _B_: sets the absolute path to the directory containing the **bin.tar.gz** file
-* _D_: sets the absolute path to SNP database file
-* _R_: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
+* `nodes`: sets he number of nodes in the cluster
+* `vcores`: sets the number of threads that can run on each node
+* `B`: sets the absolute path to the directory containing the **bin.tar.gz** file
+* `D`: sets the absolute path to SNP database file
+* `R`: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
 
 **Make sure that all options for Amazon EMR are disabled by putting the line in comment (add `#` before the line)**
 
@@ -28,16 +28,16 @@ With this all options are set and Halvade can be run.
 ###Amazon EMR
 To run on Amazon EMR the Amazon EMR command line interface (instructions from [Amazon](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-cli-install.html)) needs to be installed. 
 To configure a cluster the options in _halvade.conf_ need to be set, for Amazon EMR this is:
-* _nodes_: sets he number of nodes in the cluster
-* _vcores_: sets the number of threads that can run on each node
-* _B_: sets the absolute path to the directory containing the _bin.tar.gz_ file
-* _D_: sets the absolute path to SNP database file on S3
-* _R_: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
-* _emr_jar_: sets the absolute path of _HalvadeWithLibs.jar on S3
-* _emr_script_: sets the absolute path of _halvade_bootstrap.sh_ on S3
-* _emr_type_: sets the Amazon EMR instance type (e.g. **"c3.8xlarge"**)
-* _emr_ami_v_: sets the AMI number for Amazon EMR, should be set to **"3.1.0"** or newer
-* _tmp_: this should be set to **"/mnt/halvade/"**
+* `nodes`: sets he number of nodes in the cluster
+* `vcores`: sets the number of threads that can run on each node
+* `B`: sets the absolute path to the directory containing the _bin.tar.gz_ file
+* `D`: sets the absolute path to SNP database file on S3
+* `R`: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
+* `emr_jar`: sets the absolute path of _HalvadeWithLibs.jar on S3
+* `emr_script`: sets the absolute path of _halvade_bootstrap.sh_ on S3
+* `emr_type`: sets the Amazon EMR instance type (e.g. **"c3.8xlarge"**)
+* `emr_ami_v`: sets the AMI number for Amazon EMR, should be set to **"3.1.0"** or newer
+* `tmp`: this should be set to **"/mnt/halvade/"**
 
 **For locations on S3 a uri of this form should be used: `s3://bucketname/directory/to/file`**
 
