@@ -7,7 +7,7 @@ To run the program a script has been added, this reads configuration from two fi
 * _halvade_run.conf_ - a list of options for a DNA seq run ([details here](Halvade-Manual))
 
 To set an option, remove the `#` before the line and add an argument (between` "..."` if option is a string) if necessary.
-After all options are set run **runHalvade.py** and wait until completion. 
+After all options are set, run **runHalvade.py** and wait until completion. 
 
 ###Local cluster
 To configure a cluster the options in _halvade.conf_ need to be set, for a local cluster this is:
