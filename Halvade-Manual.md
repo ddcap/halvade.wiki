@@ -11,14 +11,14 @@ For the program a reference FASTA file is needed and the corresponding BWT index
 ## OPTIONS
     Argument   | Description
 ------------- | -------------
-**-B** STR  | Binary directory. Required. This string gives the directory where bin.tar.gz is located. This can be both HDFS or S3 where a directory on S3 requires the S3://bucketname/ prefix
-**-D** STR  | DBSNP file location. Required. This string gives the absolute filename of the DBSNP file, this file needs to be compatible with the reference FASTA file provided by the –R option. This can be either on HDFS or S3 where S3 requires the s3://bucketname/ prefix.
-**-I**  STR	| Input directory. Required. The string points to the directory containing the preprocessed input on either HDFS or S3. For S3 directories the S3://bucketname/ is required. 
-**-mem**  INT	| Memory size. Required. This gives the total memory each node in the cluster has. The memory size is given in GB. When running the script for amazon EMR this will be automatically set.
-**-nodes** INT	| Nodes count. Required. This gives the total number of nodes in the local cluster or the number of nodes you want to request when using Amazon EMR. Amazon limits the number of nodes to 20 if you don’t reserve them for a longer time period. When running the script for amazon EMR this will be automatically set. 
-**-O**  STR	| Output directory. Required. This string points to the directory which will contain the output vcf files of Halvade. This can be HDFS or S3, however a S3 directory requires the S3://bucketname/ prefix.
-**-R**  STR	| Reference Location. Required. This string gives the absolute filename of the reference in FASTA format. The corresponding index files build with BWA need to be in this directory having the same prefix as the reference FASTA file. This can be both on HDFS or S3, where a location on S3 requires the S3://bucketname/ prefix.
-**-vcores** INT	| Vcores count. Required. This gives the number of threads that can be used per node on the cluster. If hyper threading is enabled on the nodes these threads should also be counted for optimal performance. When running the script for amazon EMR this will be automatically set.
+**-B** STR  | Binary directory. **Required**. This string gives the directory where bin.tar.gz is located. This can be both HDFS or S3 where a directory on S3 requires the S3://bucketname/ prefix
+**-D** STR  | DBSNP file location. **Required**. This string gives the absolute filename of the DBSNP file, this file needs to be compatible with the reference FASTA file provided by the –R option. This can be either on HDFS or S3 where S3 requires the s3://bucketname/ prefix.
+**-I**  STR	| Input directory. **Required**. The string points to the directory containing the preprocessed input on either HDFS or S3. For S3 directories the S3://bucketname/ is required. 
+**-mem**  INT	| Memory size. **Required**. This gives the total memory each node in the cluster has. The memory size is given in GB. When running the script for amazon EMR this will be automatically set.
+**-nodes** INT	| Nodes count. **Required**. This gives the total number of nodes in the local cluster or the number of nodes you want to request when using Amazon EMR. Amazon limits the number of nodes to 20 if you don’t reserve them for a longer time period. When running the script for amazon EMR this will be automatically set. 
+**-O**  STR	| Output directory. **Required**. This string points to the directory which will contain the output vcf files of Halvade. This can be HDFS or S3, however a S3 directory requires the S3://bucketname/ prefix.
+**-R**  STR	| Reference Location. **Required**. This string gives the absolute filename of the reference in FASTA format. The corresponding index files build with BWA need to be in this directory having the same prefix as the reference FASTA file. This can be both on HDFS or S3, where a location on S3 requires the S3://bucketname/ prefix.
+**-vcores** INT	| Vcores count. **Required**. This gives the number of threads that can be used per node on the cluster. If hyper threading is enabled on the nodes these threads should also be counted for optimal performance. When running the script for amazon EMR this will be automatically set.
 **-b**	| Bedtools. This option enables the use of Bedtools to filter the DBSNP file to only keep SNPs that are present in the interval for this chromosome region. If the regions are too small the overhead of first filtering DBSNP can be bigger than the overall time it would take without filtering. Only use if regions are big enough.
 **-bwamem**	| BWA mem. With this option Halvade will use BWA mem to perform the alignment in the map phase. By default Halvade will use BWA aln & sampe to do the alignment. 
 **-chr** STR	| Chromosomes. This options sets the chromosomes to be used during the pipeline. The string contains all chromosomes that need to be used separated by “,”.  Halvade will calculate region size based on the sizes of the given chromosomes. 
@@ -53,8 +53,8 @@ Preprocessing the fastq files will interleave the paired-end reads and split the
 ## OPTIONS
     Argument   | Description
 ------------- | -------------
-**-O** STR  | Output directory. Required. This string gives the directory where the output files will be put. This can be both HDFS or S3 where a directory on S3 requires the S3://bucketname/ prefix
-**-M** STR  | Manifest file. Required. This string gives the absolute path of the Manifest file, this file contains the paired-end input fastq files. 
+**-O** STR  | Output directory. **Required**. This string gives the directory where the output files will be put. This can be both HDFS or S3 where a directory on S3 requires the S3://bucketname/ prefix
+**-M** STR  | Manifest file. **Required**. This string gives the absolute path of the Manifest file, this file contains the paired-end input fastq files. 
 **-cred** STR  |  Credentials file. Gives the path of the credentials file used to acces S3. This should be configured when installing  the Amazon EMR command line interface.
 **-s** INT  |  Size. This sets the maximum file size of each interleaved file [60MB].
 **-t** INT  |  Threads. This sets the number of threads used to preprocess the input data.
