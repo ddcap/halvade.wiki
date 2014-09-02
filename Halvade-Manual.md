@@ -1,14 +1,14 @@
 # Halvade - Hadoop Aligner & Variant Detection
 
 ## SYNOPSIS
-Hadoop jar Halvade.jar **–I** _/halvade/in/_ **-O** _/halvade/out/_ **-B** _/halvade/_ **-R** _/halvade/ref/hg19.fasta_ **-D** _/halvade/dbsnp/dbsnp.vcf_ **-nodes** _15_ **–mem** _62_ **–vcores** _48_ 
+Hadoop jar HalvadeWithLibs.jar **–I** _/halvade/in/_ **-O** _/halvade/out/_ **-B** _/halvade/_ **-R** _/halvade/ref/hg19.fasta_ **-D** _/halvade/dbsnp/dbsnp.vcf_ **-nodes** _15_ **–mem** _62_ **–vcores** _48_ 
 
 ## DESCRIPTION
 Halvade is a Hadoop MapReduce implementation of the best practices pipeline for DNA seq from Broad Institute. This program supports both DNA seq and Exome seq analysis, the output are the vcf files for each region. This program can only be run with Hadoop on either a local cluster or Amazon EMR. The GATK only works with Java v1.7 or newer so this should be installed on every node. If this is not the default Java you should use the **–J** option to set the location of the Java v1.7 binary.
 
 For the program a reference FASTA file is needed and the corresponding BWT index build by BWA v 0.6 or later. The filenames of the reference need to start with the full name of the FASTA reference. For variant detection a DBSNP file is also required, this contains known SNPs for the reference FASTA file.  On the GATK website you can download the latest human genome reference containing a complete FASTA file and corresponding DBSNP file. This FASTA file contains many partial chromosomes which can  be removed from the reference to decrease runtime. 
 
-### OPTIONS
+## OPTIONS
     Argument   | Description
 ------------- | -------------
 **-B** STR  | Binary directory. Required. This string gives the directory where bin.tar.gz is located. This can be both HDFS or S3 where a directory on S3 requires the S3://bucketname/ prefix
@@ -41,10 +41,14 @@ For the program a reference FASTA file is needed and the corresponding BWT index
 **-sm** STR	| Read Group Sample Name. This string sets the Read Group Sample Name which will be used when adding Read Group information to the intermediate results. [SAMPLE1]
 **-tmp**  STR	| Temporary directory. This string gives the location where intermediate files will be stored. This should be on a local disk for every node for optimal performance. 
 
-## PREPROCESSING
+# PREPROCESSING
+## SYNOPSIS
+Hadoop jar HalvadeUploaderWithLibs.jar **–M** _/dir/to/input.manifest_ **-O** _/halvade/out/_ **–t** _8_ 
+
+## DESCRIPTION
 Preprocessing the fastq files will interleave the paired-end reads and split the files in pieces of 60MB (by default, can be changed with the **-s** option). HalvadeUploader.jar will automatically upload these preprocessed files to HDFS or S3 depending on the output directory. 
 
-### OPTIONS
+## OPTIONS
     Argument   | Description
 ------------- | -------------
 **-O** STR  | Output directory. Required. This string gives the directory where the output files will be put. This can be both HDFS or S3 where a directory on S3 requires the S3://bucketname/ prefix
