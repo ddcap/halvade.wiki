@@ -1,21 +1,42 @@
-## Welcome to the halvade wiki!
+#Welcome to the halvade wiki!
 
-Halvade
-
-***
-Hadoop Aligner & Variant Detection
-
-### Getting started
+##Getting started
 
 To run the program a script has been added, this reads configuration from two files:
-* halvade.conf - contains configuration for the cluster / amazon EMR
-* halvade_run.conf - a list of options for a DNA seq run
+* _halvade.conf_ - contains configuration for the cluster ([details here](###Local cluster)) / amazon EMR ([details here](###Amazon EMR))
+* _halvade_run.conf_ - a list of options for a DNA seq run ([details here](Halvade-Manual))
 
-For details on the options see the manual [here](Halvade-Manual).
-Run runHalvade.py once all options are set and wait until completion.
-For amazon you need to install the Amazon EMR command line interface (instructions from [Amazon](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-cli-install.html)). 
-For locations on s3 use this form of url:
-`s3://bucketname/directory/to/file`
-The _emr_script_ option points to the location where the hadoop_bootstrap.sh is located on S3. With _emr_jar_ the location of the Jar file (with libraries) is given on your S3 bucket.
+To set an option, remove the `#` before the line and add an argument (between` "..."` if option is a string) if necessary.
+After all options are set run **runHalvade.py** and wait until completion. 
 
+###Local cluster
+To configure a cluster the options in _halvade.conf_ need to be set, for a local cluster this is:
+* _nodes_: sets he number of nodes in the cluster
+* _vcores_: sets the number of threads that can run on each node
+* _B_: sets the absolute path to the directory containing the **bin.tar.gz** file
+* _D_: sets the absolute path to SNP database file
+* _R_: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
 
+**Make sure that all options for Amazon EMR are disabled by putting the line in comment (add `#` before the line)**
+
+Once this is set for your cluster you only need to change _halvade_run.conf_ for jobs you want to run. Two options that are mandatory are the input _I_, which gives the path to the input directory and output _O_, which gives the path to the output directory.
+With this all options are set and Halvade can be run.
+
+###Amazon EMR
+To run on Amazon EMR the Amazon EMR command line interface (instructions from [Amazon](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-cli-install.html)) needs to be installed. 
+To configure a cluster the options in _halvade.conf_ need to be set, for Amazon EMR this is:
+* _nodes_: sets he number of nodes in the cluster
+* _vcores_: sets the number of threads that can run on each node
+* _B_: sets the absolute path to the directory containing the _bin.tar.gz_ file
+* _D_: sets the absolute path to SNP database file on S3
+* _R_: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
+* _emr_jar_: sets the absolute path of _HalvadeWithLibs.jar on S3
+* _emr_script_: sets the absolute path of _halvade_bootstrap.sh_ on S3
+* _emr_type_: sets the Amazon EMR instance type (e.g. **"c3.8xlarge"**)
+* _emr_ami_v_: sets the AMI number for Amazon EMR, should be set to **"3.1.0"** or newer
+* _tmp_: this should be set to **"/mnt/halvade/"**
+
+**For locations on S3 a uri of this form should be used: `s3://bucketname/directory/to/file`**
+
+Once this is set for your cluster you only need to change _halvade_run.conf_ for jobs you want to run. Two options that are mandatory are the input _I_, which gives the path to the input directory and output _O_, which gives the path to the output directory.
+With this all options are set and Halvade can be run.
