@@ -45,6 +45,8 @@ For the program a reference FASTA file is needed and the corresponding BWT index
 ## SYNOPSIS
 Hadoop jar HalvadeUploaderWithLibs.jar **–M** _/dir/to/input.manifest_ **-O** _/halvade/out/_ **–t** _8_ 
 
+Hadoop jar HalvadeUploaderWithLibs.jar **–M** _/dir/to/input.manifest_ **-O** _s3://bucketname/halvade/out/_ **-cred** _/dir/to/credentials.txt_ **–t** _8_ 
+
 ## DESCRIPTION
 Preprocessing the fastq files will interleave the paired-end reads and split the files in pieces of 60MB (by default, can be changed with the **-s** option). HalvadeUploader.jar will automatically upload these preprocessed files to HDFS or S3 depending on the output directory. 
 
