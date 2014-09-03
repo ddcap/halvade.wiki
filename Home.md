@@ -52,14 +52,14 @@ To run on Amazon EMR the Amazon EMR command line interface (instructions from [A
 To configure a cluster the options in _halvade.conf_ need to be set, for Amazon EMR this is:
 * `nodes`: sets he number of nodes in the cluster
 * `vcores`: sets the number of threads that can run on each node
-* `B`: sets the absolute path to the directory containing the _bin.tar.gz_ file
+* `B`: sets the absolute path to the S3 directory containing the _bin.tar.gz_ file
 * `D`: sets the absolute path to SNP database file on S3
-* `R`: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
+* `R`: sets the absolute path of the fastq file of the reference on S3, all other reference files should be in the same folder with this path as prefix
 * `emr_jar`: sets the absolute path of _HalvadeWithLibs.jar on S3
 * `emr_script`: sets the absolute path of _halvade_bootstrap.sh_ on S3
 * `emr_type`: sets the Amazon EMR instance type (e.g. **"c3.8xlarge"**)
 * `emr_ami_v`: sets the AMI number for Amazon EMR, should be set to **"3.1.0"** or newer
-* `tmp`: this should be set to **"/mnt/halvade/"**
+* `tmp`: this should be set to **"/mnt/halvade/"**, this directory will be created in the bootstrap script. **To change this directory make this directory exists**
 
 **For locations on S3 a uri of this form should be used: `s3://bucketname/directory/to/file`**
 
