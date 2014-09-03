@@ -4,6 +4,28 @@
 ### Preprocessing
 To preprocess the input data (paired-end FASTQ files) a tool is provided with Halvade. This tool, HalvadeUploader.jar, will preprocess the input data and upload it onto HDFS or S3 depending on the output directory. For more information on how to run the preprocessing tool, [go here] (Halvade-Manual#preprocessing).
 
+### Setup data for Halvade
+
+Before Halvade can be used some data needs to be put onto HDFS or S3. The data needed by Halvade is:
+* Fasta reference including the corresponding .dict, fasta.fai file and the BWA reference made from this fasta reference. All these files need to be in the same folder with the same prefix.
+* A SNP database for the same reference fasta genome.
+* The zipped binary file, which contains all needed binaries for Halvade to run (this is provided with the releases).
+
+How to put this data on HDFS or S3 can be found here: [HDFS](on-hdfs) and [Amazon EMR](on-amazon-emr).
+
+#### on HDFS
+To put these files on HDFS the Hadoop (version 2.0 or newer) `hdfs` command can be used as follows:
+
+`hdfs fs -put /path/to/local/filename /path/on/hdfs/` <br>
+`hdfs fs -put /path/to/local/filename /path/on/hdfs/custom_filename`
+
+If you want to make a new folder that will contain the data, this command can be used:
+
+`hdfs fs -mkdir /path/to/new/folder/`
+
+#### on Amazon EMR
+
+
 ### Main script
 To run the program a script has been added, this reads configuration from two files:
 * _halvade.conf_ - contains configuration for the cluster ([details here](#local-cluster)) / amazon EMR ([details here](#amazon-emr))
@@ -16,9 +38,9 @@ After all options are set, run **runHalvade.py** and wait until completion.
 To configure a cluster the options in _halvade.conf_ need to be set, for a local cluster this is:
 * `nodes`: sets he number of nodes in the cluster
 * `vcores`: sets the number of threads that can run on each node
-* `B`: sets the absolute path to the directory containing the **bin.tar.gz** file
-* `D`: sets the absolute path to SNP database file
-* `R`: sets the absolute path of the fastq file of the reference, all other reference files should be in the same folder with this path as prefix
+* `B`: sets the absolute path to the HDFS directory containing the **bin.tar.gz** file
+* `D`: sets the absolute path to the SNP database file on HDFS
+* `R`: sets the absolute path of the fastq file of the reference on HDFS, all other reference files should be in the same folder with this path as prefix
 
 **Make sure that all options for Amazon EMR are disabled by putting the line in comment (add `#` before the line)**
 
