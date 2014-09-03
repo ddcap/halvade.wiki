@@ -9,7 +9,7 @@ To run the program a script has been added, this reads configuration from two fi
 * _halvade.conf_ - contains configuration for the cluster ([details here](#local-cluster)) / amazon EMR ([details here](#amazon-emr))
 * _halvade_run.conf_ - a list of options for a DNA seq run ([details here](Halvade-Manual))
 
-To set an option, remove the `#` before the line and add an argument (between` "..."` if option is a string) if necessary.
+To set an option, remove the `#` before the line and add an argument (between` "..."` if the option is a string) if necessary.
 After all options are set, run **runHalvade.py** and wait until completion. 
 
 ###Local cluster
