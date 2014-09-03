@@ -22,7 +22,7 @@ To configure a cluster the options in _halvade.conf_ need to be set, for a local
 
 **Make sure that all options for Amazon EMR are disabled by putting the line in comment (add `#` before the line)**
 
-Once this is set for your cluster you only need to change _halvade_run.conf_ for jobs you want to run. Two options that are mandatory are the input _I_, which gives the path to the input directory and output _O_, which gives the path to the output directory.
+Once this is set for your cluster you only need to change _halvade_run.conf_ for jobs you want to run. Two options that are mandatory are the input _I_, which gives the path to the input directory, and output _O_, which gives the path to the output directory.
 With this all options are set and Halvade can be run.
 
 ###Amazon EMR
@@ -41,5 +41,5 @@ To configure a cluster the options in _halvade.conf_ need to be set, for Amazon 
 
 **For locations on S3 a uri of this form should be used: `s3://bucketname/directory/to/file`**
 
-Once this is set for your cluster you only need to change _halvade_run.conf_ for jobs you want to run. Two options that are mandatory are the input _I_, which gives the path to the input directory and output _O_, which gives the path to the output directory.
+Once this is set for your cluster you only need to change _halvade_run.conf_ for jobs you want to run. Two options that are mandatory are the input _I_, which gives the path to the input directory, and output _O_, which gives the path to the output directory.
 With this all options are set and Halvade can be run.
