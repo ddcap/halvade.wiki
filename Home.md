@@ -59,7 +59,7 @@ To configure a cluster the options in _halvade.conf_ need to be set, for Amazon 
 * `emr_script`: sets the absolute path of _halvade_bootstrap.sh_ on S3
 * `emr_type`: sets the Amazon EMR instance type (e.g. **"c3.8xlarge"**)
 * `emr_ami_v`: sets the AMI number for Amazon EMR, should be set to **"3.1.0"** or newer
-* `tmp`: this should be set to **"/mnt/halvade/"**, this directory will be created in the bootstrap script. **To change this directory make this directory exists**
+* `tmp`: this should be set to **"/mnt/halvade/"**, this directory will be created in the bootstrap script. **To change the tmp directory make sure it exists on the nodes**
 
 **For locations on S3 a uri of this form should be used: `s3://bucketname/directory/to/file`**
 
