@@ -11,10 +11,10 @@ Before Halvade can be used some data needs to be put onto HDFS or S3. The data n
 * A SNP database for the same reference fasta genome.
 * The zipped binary file, which contains all needed binaries for Halvade to run (this is provided with the releases).
 
-How to put this data on HDFS or S3 can be found here: [HDFS](on-hdfs) and [Amazon EMR](on-amazon-emr).
+How to put this data on HDFS or S3 can be found here: [HDFS](#on-hdfs) and [Amazon EMR](#on-amazon-s3).
 
 #### on HDFS
-To put these files on HDFS the Hadoop (version 2.0 or newer) `hdfs` command can be used as follows:
+To put files on HDFS the Hadoop (version 2.0 or newer) `hdfs` command can be used as follows:
 
 `hdfs fs -put /path/to/local/filename /path/on/hdfs/` <br>
 `hdfs fs -put /path/to/local/filename /path/on/hdfs/custom_filename`
@@ -23,8 +23,9 @@ If you want to make a new folder that will contain the data, this command can be
 
 `hdfs fs -mkdir /path/to/new/folder/`
 
-#### on Amazon EMR
+#### on Amazon S3
 
+To put files on Amazon S3 a bucket has to be created first, instructions can be found on [Amazon](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html). Once a bucket has been made, files can be uploading using the Amazon console (instructions from [Amazon](http://docs.aws.amazon.com/AmazonS3/latest/gsg/PuttingAnObjectInABucket.html)). An alternative way to upload files to S3 is using s3cmd. This can be downloaded [here](http://s3tools.org/download) and instructions on how to use it can be found [here](http://s3tools.org/s3cmd-howto).
 
 ### Main script
 To run the program a script has been added, this reads configuration from two files:
