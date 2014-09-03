@@ -1,8 +1,6 @@
 #Welcome to the Halvade wiki!
 
 ##Getting started
-### Preprocessing
-To preprocess the input data (paired-end FASTQ files) a tool is provided with Halvade. This tool, HalvadeUploader.jar, will preprocess the input data and upload it onto HDFS or S3 depending on the output directory. For more information on how to run the preprocessing tool, [go here] (Halvade-Manual#preprocessing).
 
 ### Setup data for Halvade
 
@@ -26,6 +24,9 @@ If you want to make a new folder that will contain the data, this command can be
 #### on Amazon S3
 
 To put files on Amazon S3 a bucket has to be created first, instructions can be found on [Amazon](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html). Once a bucket has been made, files can be uploading using the Amazon console (instructions from [Amazon](http://docs.aws.amazon.com/AmazonS3/latest/gsg/PuttingAnObjectInABucket.html)). An alternative way to upload files to S3 is using `s3cmd`. This can be downloaded [here](http://s3tools.org/download) and instructions on how to use `s3cmd` can be found [here](http://s3tools.org/s3cmd-howto).
+
+### Preprocessing
+To preprocess the input data (paired-end FASTQ files) a tool is provided with Halvade. This tool, HalvadeUploader.jar, will preprocess the input data and upload it onto HDFS or S3 depending on the output directory. For more information on how to run the preprocessing tool, [go here] (Halvade-Manual#preprocessing).
 
 ### Main script
 To run the program a script has been added, this reads configuration from two files:
