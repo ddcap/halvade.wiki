@@ -1,13 +1,32 @@
 #Getting started
 
-##Setup data for Halvade
+##Preparing reference for Halvade
+To run Halvade a reference is needed for both GATK and BWA and a SNP database is required for the base quality score recalibration step. In Halvade, the hg19 reference is used, the files can be found in the [GATK resource bundle](ftp://ftp.broadinstitute.org/bundle/2.8/hg19/).
+GATK requires the fasta file containing all sepparate chromosomes and corresponding fasta index and dictionary file, the files needed are:
+* ucsc.hg19.dict.gz
+* ucsc.hg19.fasta.fai.gz
+* ucsc.hg19.fasta.gz
 
-Before Halvade can be used some data needs to be put onto HDFS or S3. The data needed by Halvade is:
-* Fasta reference including the corresponding .dict, fasta.fai file and the BWA reference made from this fasta reference. All these files need to be in the same folder with the same prefix.
-* A SNP database for the same reference fasta genome.
-* The zipped binary file, which contains all needed binaries for Halvade to run (this is provided with the releases).
+All files downloaded from the GATK resource bundle have a corresponding md5 hash to check for file errors. 
+These files are compressed with `gzip` and should be decompressed with `gunzip`.  After the fasta file is decompressed, a reference for BWA can be made using the following instruction:
 
-How to put this data on HDFS or S3 can be found here: [HDFS](#on-hdfs) and [Amazon S3](#on-amazon-s3).
+`bwa index ucsc.hg19.fasta`
+
+This will create 5 files which are all needed for BWA:
+* ucsc.hg19.fasta.amb
+* ucsc.hg19.fasta.ann
+* ucsc.hg19.fasta.bwt
+* ucsc.hg19.fasta.pac
+* ucsc.hg19.fasta.sa
+
+For base quality score recalibration a SNP database is required, which is included in the GATK resource bundle:
+* dbsnp_138.hg19.vcf.gz
+* dbsnp_138.hg19.vcf.idx.gz
+
+This file can remain compressed as Halvade will automaticall decompress this file if needed. One additional file that is required by Halvade is a file containing all binaries that will be used in Halvade, this file is given with each release of Halvade:
+* bin.tar.gz
+
+These files all need to be on either HDFS or S3 so Halvade can access them when needed. Halvade requires that all reference files for BWA start with the same prefix as the fasta reference for GATK, which is why the files need to be in the same folder. How to put this data on HDFS or S3 can be found here: [HDFS](#on-hdfs) and [Amazon S3](#on-amazon-s3).
 
 ### on HDFS
 To put files on HDFS the Hadoop (version 2.0 or newer) `hdfs` command can be used as follows:
