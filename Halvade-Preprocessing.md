@@ -14,7 +14,7 @@ Preprocessing the fastq files will interleave the paired-end reads and split the
     Argument   | Description
 ------------- | -------------
 **-O** STR  | Output directory. **Required**. This string gives the directory where the output files will be put. This can be both HDFS or S3 where a directory on S3 requires the S3://bucketname/ prefix
-**-1** STR  | Manifest/Input file. **Required**. This string gives the absolute path of the Manifest file or the first input fastq file. _This manifest file contains a line per file pair, separated by a tab: **/dir/to/fastq1.fastq /dir/to/fastq2.fastq**_. If this is equal to **-** then the fastq reads are read from standard input.
+**-1** STR  | Manifest/Input file. **Required**. This string gives the absolute path of the Manifest file or the first input fastq file. _This manifest file contains a line per file pair, separated by a tab: **/dir/to/fastq1.fastq /dir/to/fastq2.fastq**_. If this is equal to '**-**' then the fastq reads are read from standard input.
 **-2** STR | Input file 2. This gives the second pair of paired-end reads in a fastq file.
 **-cred** STR  |  Credentials file. Gives the path of the credentials file used to acces S3. This should be configured when installing  the Amazon EMR command line interface.
 **-i** | Interleaved. This is used when one fastq input file is given, the input file is assumed to have both pairs of paired-end reads and the reads are interleaved.
