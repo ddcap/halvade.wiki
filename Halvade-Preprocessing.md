@@ -18,7 +18,7 @@ Preprocessing the fastq files will interleave the paired-end reads and split the
 **-2** STR | Input file 2. This gives the second pair of paired-end reads in a fastq file.
 **-cred** STR  |  Credentials file. Gives the path of the credentials file used to acces S3. This should be configured when installing  the Amazon EMR command line interface.
 **-i** | Interleaved. This is used when one fastq input file is given, the input file is assumed to have both pairs of paired-end reads and the reads are interleaved.
-**-lz4** | lz4 compression. This enables lz4 compression, this is faster than gzip but will require more disk space. The lz4 compression library needs to be enabled in the Hadoop distribution for this to work.
+**-lz4** | Lz4 compression. This enables lz4 compression, this is faster than gzip but will require more disk space. The lz4 compression library needs to be enabled in the Hadoop distribution for this to work.
 **-size** INT  |  Size. This sets the maximum file size (in bytes) of each interleaved file [60MB].
-**-snappy** | snappy compression. This enables snappy compression, this is faster than gzip but will require more disk space. Snappy requires less disk space than lz4 and is comparable in compression speed. The snappy compression library needs to be enabled in the Hadoop distribution for this to work.
+**-snappy** | Snappy compression. This enables snappy compression, this is faster than gzip but will require more disk space. Snappy requires less disk space than lz4 and is comparable in compression speed. The snappy compression library needs to be enabled in the Hadoop distribution for this to work.
 **-t** INT  |  Threads. This sets the number of threads used to preprocess the input data.
