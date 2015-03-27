@@ -30,6 +30,7 @@ For the BQSR step, GATK needs a dbSNP file which is available for download here:
 While you are downloading the dbsnp database, the bwa index can be created, for this untar the tar file to get the BWA binary and use this to index the (unzipped) fasta file you just downloaded:
 
     $ tar xvf bin.tar.gz
+    $ LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`/bin
     $ ./bin/bwa index ucsc.hg19.fasta
 
 This will create 5 files which will be uploaded to HDFS to be used in Halvade in the last step.
@@ -132,7 +133,7 @@ Now some configurations need to be set to run Halvade properly, in _halvade.conf
     mem=128
     vcores=24
     B="/home/user/halvade/bin.tar.gz"
-    D="/home/user/halvade/dbsnp/dbsnp_138.hg19.vcf"
+    D="/home/user/halvade/ref/dbsnp/dbsnp_138.hg19.vcf"
     R="/home/user/halvade/ref/ucsc.hg19"
 
 and for the _halvade\_run.config_ file, set the input and output directories and enable the hyperthreading option by adding the following lines:
