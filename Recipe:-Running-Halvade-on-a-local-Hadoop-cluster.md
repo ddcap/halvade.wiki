@@ -111,7 +111,7 @@ Next the reference, dbSNP and bin.tar.gz files need to be copied to HDFS:
 
 The input data needs to be preprocessed and stored onto HDFS, this is done with the HalvadeUploaderWithLibs.jar file, run:
 
-    $ hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz -O /home/user/home/user/halvade/in/ -t 2
+    $ hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz -O /home/user/halvade/in/ -t 2
 
 If a different distributed filesystem like Lustre or GPFS is used instead of HDFS, to make sure that Halvade doesn't download the reference to local scratch, just add these files:
 
