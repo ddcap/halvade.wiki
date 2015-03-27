@@ -1,0 +1,154 @@
+# Running Halvade on a local Hadoop cluster
+## Step 1: Downloading the required data
+### Dataset
+The dataset used in this example is the NA12878 dataset. This consists of two gzipped fastq files with paired-end reads that are available for download here:
+
+    $ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR194/ERR194147/ERR194147_1.fastq.gz
+    $ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR194/ERR194147/ERR194147_2.fastq.gz
+
+### Halvade
+Every Halvade release is available at [github](https://github.com/ddcap/halvade/releases). Download and extract this archive, for version v0.3 do:
+
+    $ wget https://github.com/ddcap/halvade/releases/download/v0.3/Halvade_v0.3.tar.gz
+    $ tar xvf Halvade_v0.3.tar.gz
+
+### Reference
+The reference is a fasta file containing the human genome, together with an index and a dictionary file, available for download here:
+
+    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.fasta.gz
+    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.fasta.fai.gz
+    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/ucsc.hg19.dict.gz
+    $ gunzip ucsc.hg19*.gz
+
+For the BQSR step, GATK needs a dbSNP file which is available for download here:
+
+
+    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/dbsnp_138.hg19.vcf.gz
+    $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/dbsnp_138.hg19.vcf.idx.gz
+    $ gunzip dbsnp_138.hg19*.gz
+
+While you are downloading the dbsnp database, the bwa index can be created, for this untar the tar file to get the BWA binary and use this to index the (unzipped) fasta file you just downloaded:
+
+    $ tar xvf bin.tar.gz
+    $ ./bin/bwa index ucsc.hg19.fasta
+
+This will create 5 files which will be uploaded to HDFS to be used in Halvade in the last step.
+
+
+## Step 2: Configuring Hadoop for Halvade
+To use Halvade, Hadoop needs to be installed, in this tutorial the Cloudera distribution of Hadoop, called CDH 5 is used. You can find a detailed description on how to install CDH 5 on your cluster [here](http://www.cloudera.com/content/cloudera/en/documentation/cdh5/v5-0-0/CDH5-Installation-Guide/cdh5ig_cdh5_install.html).
+Make sure each node of your cluster has Java 1.7 installed and uses this as the default Java instance, in Ubuntu use these commands:
+
+    $ sudo apt-get install openjdk-7-jre
+    $ sudo update-alternatives --config java
+
+After CDH 5 is installed, this needs to be configured so that Halvade can use all available resources. In Halvade each tasks processes a portion of the input data, however the execution time can vary to a certain degree. For this the task timeout needs to be set high enough, in _mapred-site.xml_ change this property to 30 minutes:
+
+    <property
+      <name>mapreduce.task.timeout</name>
+      <value>1800000</value>
+    </property>
+
+Next, CDH 5 needs to know how many cores and how much memory is available on the nodes, this is set in _yarn-site.xml_. This is very important for the number of tasks that will be started on the cluster. In this example nodes with 128 GBytes of memory and a dual socket cpu setup with in total 24 cores is used. Because many tools benefit from the hyperthreading capabilities of a cpu, the vcores is set to 48:
+
+    <property>
+      <name>yarn.nodemanager.resource.memory-mb</name>
+      <value>131072</value>
+    </property>
+    <property>
+      <name>yarn.nodemanager.resource.cpu-vcores</name>
+      <value>48</value>
+    </property>
+    <property
+      <name>yarn.scheduler.maximum-allocation-mb</name>
+      <value>131072</value>
+    </property>
+    <property>
+      <name>yarn.scheduler.minimum-allocation-mb</name>
+      <value>512</value>
+    </property>
+    <property>
+      <name>yarn.scheduler.maximum-allocation-vcores</name>
+      <value>48</value>
+    </property>
+    <property>
+      <name>yarn.scheduler.minimum-allocation-vcores</name>
+      <value>1</value>
+    </property>
+
+After this the configuration needs to be pushed to all nodes:
+
+    $ scp *-site.xml myuser@myCDHnode-<n>.mycompany.com:/etc/hadoop/conf.my_cluster/
+
+And the MapReduce service needs to be restarted:
+
+On the Resource Manager:
+
+    $ sudo service hadoop-yarn-resourcemanager restart
+
+On each NodeManager:
+
+    $ sudo service hadoop-yarn-nodemanager restart
+
+On the JobHistory server:
+
+    $ sudo service hadoop-mapreduce-historyserver restart
+
+
+## Step 3: Running Halvade
+### Prepare the data
+First, a directory needs to be made where all the reference, the dbSNP and input files will be stored (change the username accordingly):
+
+    $ hdfs dfs -mkdir -p /home/user/halvade/ref/dbsnp/
+    $ hdfs dfs -mkdir /home/user/halvade/in/
+
+Next the reference, dbSNP and bin.tar.gz files need to be copied to HDFS:
+
+    $ hdfs dfs -put ucsc.hg19.* /home/user/halvade/ref/
+    $ hdfs dfs -put dbsnp_138.hg19.vcf* /home/user/halvade/ref/dbsnp/
+    $ hdfs dfs -put bin.tar.gz /home/user/halvade/
+
+The input data needs to be preprocessed and stored onto HDFS, this is done with the HalvadeUploaderWithLibs.jar file, run:
+
+    $ hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz \
+        -O /home/user/home/user/halvade/in/ -t 2
+
+If a different distributed filesystem like Lustre or GPFS is used instead of HDFS, to make sure that Halvade doesn't download the reference to local scratch, just add these files:
+
+For the BWA and GATK reference you need to make these 2 files, based on the fasta filename, e.g. _ucsc.hg19.fasta_:
+
+    $ touch ucsc.hg19.bwa_ref
+    $ touch ucsc.hg19.gatk_ref
+    
+As for the dbSNP a similar file can be made in the directory of the database, e.g. _/home/user/halvade/ref/dbsnp/_:
+
+    $ touch /home/user/halvade/ref/dbsnp/.dbsnp
+
+The same is valid if you distributed the reference to each node before executing the job, make sure these files are present on every node so Halvade can find the local files.
+
+### Configure Halvade
+Now some configurations need to be set to run Halvade properly, in _halvade.config_ set these values, assuming a 16 node cluster with 128GB memory and 24 cores (change accordingly):
+
+    nodes=16
+    mem=128
+    vcores=24
+    B="/home/user/halvade/bin.tar.gz"
+    D="/home/user/halvade/dbsnp/dbsnp_138.hg19.vcf"
+    R="/home/user/halvade/ref/ucsc.hg19"
+
+and for the _halvade\_run.config_ file, set the input and output directories and enable the hyperthreading option by adding the following lines:
+
+    I="/home/user/halvade/in/"
+    O="/home/user/halvade/out/"
+    smt
+
+If your reference is distributed on each node or accessible by each node in a different distributed file system like Lustre or GPFS, then add this line to the _halvade\_run.config_ file:
+
+    refdir="/home/halvade/ref/"
+
+### Run Halvade
+Now everything has been set and running Halvade can be done with this command:
+
+    ./runHalvade.py
+
+When Halvade is finished, a vcf file will be created called _/home/user/halvade/out/merge/HalvadeCombined.vcf_ which contains all called variants.
