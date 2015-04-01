@@ -45,7 +45,7 @@ Make sure each node of your cluster has Java 1.7 installed and uses this as the 
 
 After CDH 5 is installed, this needs to be configured so that Halvade can use all available resources. In Halvade each tasks processes a portion of the input data, however the execution time can vary to a certain degree. For this the task timeout needs to be set high enough, in _mapred-site.xml_ change this property to 30 minutes:
 
-    <property
+    <property>
       <name>mapreduce.task.timeout</name>
       <value>1800000</value>
     </property>
@@ -60,7 +60,7 @@ Next, CDH 5 needs to know how many cores and how much memory is available on the
       <name>yarn.nodemanager.resource.cpu-vcores</name>
       <value>48</value>
     </property>
-    <property
+    <property>
       <name>yarn.scheduler.maximum-allocation-mb</name>
       <value>131072</value>
     </property>
