@@ -100,18 +100,18 @@ On the JobHistory server:
 ### Prepare the data
 First, a directory needs to be made where all the reference, the dbSNP and input files will be stored (change the username accordingly):
 
-    $ hdfs dfs -mkdir -p /home/user/halvade/ref/dbsnp/
-    $ hdfs dfs -mkdir /home/user/halvade/in/
+    $ hdfs dfs -mkdir -p /user/<username>/halvade/ref/dbsnp/
+    $ hdfs dfs -mkdir /user/<username>/halvade/in/
 
 Next the reference, dbSNP and bin.tar.gz files need to be copied to HDFS:
 
-    $ hdfs dfs -put ucsc.hg19.* /home/user/halvade/ref/
-    $ hdfs dfs -put dbsnp_138.hg19.vcf* /home/user/halvade/ref/dbsnp/
-    $ hdfs dfs -put bin.tar.gz /home/user/halvade/
+    $ hdfs dfs -put ucsc.hg19.* /user/<username>/halvade/ref/
+    $ hdfs dfs -put dbsnp_138.hg19.vcf* /user/<username>/halvade/ref/dbsnp/
+    $ hdfs dfs -put bin.tar.gz /user/<username>/halvade/
 
 The input data needs to be preprocessed and stored onto HDFS, this is done with the HalvadeUploaderWithLibs.jar file, run:
 
-    $ hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz -O /home/user/halvade/in/ -t 2
+    $ hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz -O /user/<username>/halvade/in/ -t 2
 
 If a different distributed filesystem like Lustre or GPFS is used instead of HDFS, to make sure that Halvade doesn't download the reference to local scratch, just add these files:
 
@@ -120,9 +120,9 @@ For the BWA and GATK reference you need to make these 2 files, based on the fast
     $ touch ucsc.hg19.bwa_ref
     $ touch ucsc.hg19.gatk_ref
     
-As for the dbSNP a similar file can be made in the directory of the database, e.g. _/home/user/halvade/ref/dbsnp/_:
+As for the dbSNP a similar file can be made in the directory of the database, e.g. _/lustre/<username>/halvade/ref/dbsnp/_:
 
-    $ touch /home/user/halvade/ref/dbsnp/.dbsnp
+    $ touch /lustre/<username>/halvade/ref/dbsnp/.dbsnp
 
 The same is valid if you distributed the reference to each node before executing the job, make sure these files are present on every node so Halvade can find the local files.
 
@@ -132,19 +132,19 @@ Now some configurations need to be set to run Halvade properly, in _halvade.conf
     nodes=16
     mem=128
     vcores=24
-    B="/home/user/halvade/bin.tar.gz"
-    D="/home/user/halvade/ref/dbsnp/dbsnp_138.hg19.vcf"
-    R="/home/user/halvade/ref/ucsc.hg19"
+    B="/user/<username>/halvade/bin.tar.gz"
+    D="/user/<username>/halvade/ref/dbsnp/dbsnp_138.hg19.vcf"
+    R="/user/<username>/halvade/ref/ucsc.hg19"
 
 and for the _halvade\_run.config_ file, set the input and output directories and enable the hyperthreading option by adding the following lines:
 
-    I="/home/user/halvade/in/"
-    O="/home/user/halvade/out/"
+    I="/user/<username>/halvade/in/"
+    O="/user/<username>/halvade/out/"
     smt
 
 If your reference is distributed on each node or accessible by each node in a different distributed file system like Lustre or GPFS, then add this line to the _halvade\_run.config_ file:
 
-    refdir="/home/halvade/ref/"
+    refdir="/lustre/<username>/halvade/ref/"
 
 ### Run Halvade
 Now everything has been set and running Halvade can be done with this command:
