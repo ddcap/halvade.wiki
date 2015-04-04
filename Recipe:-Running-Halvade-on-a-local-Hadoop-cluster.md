@@ -30,7 +30,7 @@ For the BQSR step, GATK needs a dbSNP file which is available for download here:
 While you are downloading the dbsnp database, the bwa index can be created, for this untar the tar file to get the BWA binary and use this to index the (unzipped) fasta file you just downloaded:
 
     $ tar xvf bin.tar.gz
-    $ LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`/bin
+    $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`/bin
     $ ./bin/bwa index ucsc.hg19.fasta
 
 This will create 5 files which will be uploaded to HDFS to be used in Halvade in the last step.
