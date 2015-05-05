@@ -1,4 +1,4 @@
-# Running Halvade on a local Hadoop cluster
+# DNA-seq with Halvade on a local Hadoop cluster
 ## Step 1: Downloading the required data
 ### Dataset
 The dataset used in this example is the NA12878 dataset. This consists of two gzipped fastq files with paired-end reads that are available for download here:
