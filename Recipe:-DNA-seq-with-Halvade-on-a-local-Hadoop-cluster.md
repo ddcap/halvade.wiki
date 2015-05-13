@@ -95,6 +95,42 @@ On the JobHistory server:
 
     $ sudo service hadoop-mapreduce-historyserver restart
 
+### Intel’s Hadoop Adapter for Lustre
+To enable the Adapter for Lustre you need to change some configurations in your Hadoop installation. In _core-site.xml_ you need to point to the location of Lustre and set the Lustre FileSystem class, add these to the file:
+
+
+    <property>
+        <name>fs.defaultFS</name>
+        <value>lustre:///</value>
+    </property>
+    <property>
+        <name>fs.lustre.impl</name>
+        <value>org.apache.hadoop.fs.LustreFileSystem</value>
+    </property>
+    <property>
+        <name>fs.AbstractFileSystem.lustre.impl</name>
+        <value>org.apache.hadoop.fs.LustreFileSystem$LustreFs</value>
+    </property>
+    <property>
+        <name>fs.root.dir</name>
+        <value>/mnt/lustre/hadoop</value>
+    </property>
+
+Additionally, you need to set the Shuffle class in _mapred-site.xml_:
+
+
+    <property>
+        <name>mapreduce.job.map.output.collector.class</name>
+        <value>org.apache.hadoop.mapred.SharedFsPlugins$MapOutputBuffer</value>
+    </property>
+    <property>
+        <name>mapreduce.job.reduce.shuffle.consumer.plugin.class</name>
+        <value>org.apache.hadoop.mapred.SharedFsPlugins$Shuffle</value>
+    </property>
+
+After adding these settings to the configuration, the files need to be pushed to all nodes again and all services restarted, see above. Additionally the jar containing Intel's Adapter for Lustre should be available on all nodes and added to the classpath of Hadoop. To do this you can find the directories that are currently in your hadoop classpath and add the jar to one of these on every node, to find the directories run:
+
+    hadoop classpath
 
 ## Step 3: Running Halvade
 ### Prepare the data
