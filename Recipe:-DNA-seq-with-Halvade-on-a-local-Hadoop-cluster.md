@@ -96,7 +96,7 @@ On the JobHistory server:
     $ sudo service hadoop-mapreduce-historyserver restart
 
 ### Intel’s Hadoop Adapter for Lustre
-To enable the Adapter for Lustre you need to change some configurations in your Hadoop installation. In _core-site.xml_ you need to point to the location of Lustre and set the Lustre FileSystem class, if Lustre is mounted on _/mnt/lustre/_ add these to the file:
+When using Lustre as the filesystem instead of HDFS, using Intel's adapter for Lustre will increase the performance of Halvade. To enable the Adapter for Lustre you need to change some configurations in your Hadoop installation. In _core-site.xml_ you need to point to the location of Lustre and set the Lustre FileSystem class, if Lustre is mounted on _/mnt/lustre/_ add these to the file:
 
 
     <property>
