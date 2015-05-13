@@ -146,6 +146,19 @@ If your reference is distributed on each node or accessible by each node in a di
 
     refdir="/lustre/<username>/halvade/ref/"
 
+### Using Amazon AWS
+When using Amazon AWS, you need to have the AWS Command Line Interface installed, [see here](http://aws.amazon.com/cli/). All referenecs and Halvade files should be present on your Amazon S3 Bucket using Amazon Web Services (AWS) or a S3 tool, e.g.  s3cmd ([link](http://s3tools.org/s3cmd))
+Additionally, you need to add some AWS configurations to the _halvade.config_ file, if your bucket is called _examplebucket_:
+
+    emr_jar="s3://examplebucket/halvade/HalvadeWithLibs.jar"
+    emr_script="s3://examplebucket/Halvade/halvade_bootstrap.sh"
+    emr_type="c3.8xlarge"
+    emr_ami_v="3.1.0"
+    tmp="/mnt/halvade/"
+
+As a side note, all directories and configuration used in the configuration files should be adapted to the locations on your S3 bucket as well as the hardware configuration of the node type you want to use. The folder for intermediate data is set to _/mnt/halvade/_, as this is created by the _halvade_bootstrap.sh_ script. 
+
+
 ### Run Halvade
 Now everything has been set and running Halvade can be done with this command:
 
