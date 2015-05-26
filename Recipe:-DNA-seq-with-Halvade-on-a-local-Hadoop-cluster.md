@@ -27,7 +27,7 @@ For the BQSR step, GATK needs a dbSNP file which is available for download here:
     $ wget ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/dbsnp_138.hg19.vcf.idx.gz
     $ gunzip dbsnp_138.hg19*.gz
 
-While you are downloading the dbsnp database, the bwa index can be created, for this untar the tar file to get the BWA binary and use this to index the (unzipped) fasta file you just downloaded:
+While you are downloading the dbsnp database, the bwa index can be created, for this untar the bin.tar.gz file to get the BWA binary and use this to index the (unzipped) fasta file you just downloaded:
 
     $ tar xvf bin.tar.gz
     $ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`/bin
