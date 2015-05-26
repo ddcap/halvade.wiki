@@ -180,7 +180,6 @@ and for the _halvade\_run.config_ file, set the input and output directories and
     O="/user/<username>/halvade/out/"
     smt
     rna
-    shmem
 
 If your references are distributed on each node or accessible by each node in a different distributed file system like Lustre or GPFS, then add this line to the _halvade\_run.config_ file:
 
