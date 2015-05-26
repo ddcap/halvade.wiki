@@ -7,9 +7,9 @@ The dataset used in this example is the NA12878 dataset. This consists of two gz
     $ wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR194/ERR194147/ERR194147_2.fastq.gz
 
 ### Halvade
-Every Halvade release is available at [github](https://github.com/ddcap/halvade/releases). Download and extract this archive, for version v0.3 do:
+Every Halvade release is available at [github](https://github.com/ddcap/halvade/releases). Download and extract this archive, for version v0.4 do:
 
-    $ wget https://github.com/ddcap/halvade/releases/download/v0.3/Halvade_v0.3.tar.gz
+    $ wget https://github.com/ddcap/halvade/releases/download/v0.4/Halvade_v0.4.tar.gz
     $ tar xvf Halvade_v0.3.tar.gz
 
 ### Reference
