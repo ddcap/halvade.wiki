@@ -10,7 +10,7 @@ The dataset used in this example is the NA12878 dataset. This consists of two gz
 Every Halvade release is available at [github](https://github.com/ddcap/halvade/releases). Download and extract this archive, for version v0.4 do:
 
     $ wget https://github.com/ddcap/halvade/releases/download/v0.4/Halvade_v0.4.tar.gz
-    $ tar xvf Halvade_v0.3.tar.gz
+    $ tar xvf Halvade_v0.4.tar.gz
 
 ### Reference
 The reference is a fasta file containing the human genome, together with an index and a dictionary file, available for download here:
