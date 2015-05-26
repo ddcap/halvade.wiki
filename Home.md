@@ -7,7 +7,7 @@ For the RNA-seq pipeline recipe go [here](https://github.com/ddcap/halvade/wiki/
 
 
 ##Preparing reference for Halvade
-To run Halvade a reference is needed for both GATK and BWA and a SNP database is required for the base quality score recalibration step. In Halvade, the hg19 reference is used, the files can be found in the [GATK resource bundle](ftp://ftp.broadinstitute.org/bundle/2.8/hg19/).
+To run Halvade a reference is needed for both GATK and BWA and a SNP database is required for the base quality score recalibration step. In Halvade, the hg19 reference is used, the files can be found in the [GATK resource bundle](ftp://gsapubftp-anonymous@ftp.broadinstitute.org/bundle/2.8/hg19/).
 GATK requires the fasta file containing all sepparate chromosomes and corresponding fasta index and dictionary file, the files needed are:
 * ucsc.hg19.dict.gz
 * ucsc.hg19.fasta.fai.gz
@@ -63,9 +63,9 @@ After all options are set, run **runHalvade.py** and wait until completion.
 To configure a cluster the options in _halvade.conf_ need to be set, for a local cluster this is:
 * `nodes`: sets he number of nodes in the cluster
 * `vcores`: sets the number of threads that can run on each node
-* `B`: sets the absolute path to the HDFS directory containing the **bin.tar.gz** file
+* `B`: sets the absolute path to the **bin.tar.gz** file on HDFS
 * `D`: sets the absolute path to the SNP database file on HDFS
-* `R`: sets the absolute path of the fastq file of the reference on HDFS, all other reference files should be in the same folder with this path as prefix
+* `R`: sets the absolute path of the fasta file (without extension) of the reference on HDFS, all other reference files should be in the same folder with the same prefix
 
 **Make sure that all options for Amazon EMR are disabled by putting the line in comment (add `#` before the line)**
 
@@ -77,9 +77,9 @@ To run on Amazon EMR the Amazon EMR command line interface (instructions from [A
 To configure a cluster the options in _halvade.conf_ need to be set, for Amazon EMR this is:
 * `nodes`: sets he number of nodes in the cluster
 * `vcores`: sets the number of threads that can run on each node
-* `B`: sets the absolute path to the S3 directory containing the _bin.tar.gz_ file
+* `B`: sets the absolute path to the **bin.tar.gz** file on S3
 * `D`: sets the absolute path to SNP database file on S3
-* `R`: sets the absolute path of the fastq file of the reference on S3, all other reference files should be in the same folder with this path as prefix
+* `R`: sets the absolute path of the fasta file of the reference on S3, all other reference files should be in the same folder with the same prefix
 * `emr_jar`: sets the absolute path of _HalvadeWithLibs.jar on S3
 * `emr_script`: sets the absolute path of _halvade_bootstrap.sh_ on S3
 * `emr_type`: sets the Amazon EMR instance type (e.g. **"c3.8xlarge"**)
@@ -89,4 +89,4 @@ To configure a cluster the options in _halvade.conf_ need to be set, for Amazon 
 **For locations on S3 a uri of this form should be used: `s3://bucketname/directory/to/file`**
 
 Once this is set for your cluster you only need to change _halvade_run.conf_ for jobs you want to run. Two options that are mandatory are the input _I_, which gives the path to the input directory, and output _O_, which gives the path to the output directory.
-With this all options are set and Halvade can be run.
+With this all options are set and Halvade can be run by executing _./runHalvade.py_.
