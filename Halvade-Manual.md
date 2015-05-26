@@ -1,7 +1,7 @@
 # Halvade - Hadoop Aligner & Variant Detection
 
 ## SYNOPSIS
-Hadoop jar HalvadeWithLibs.jar **–I** _/halvade/in/_ **-O** _/halvade/out/_ **-B** _/halvade/bin.tar.gz_ **-R** _/halvade/ref/hg19_ **-D** _/halvade/dbsnp/dbsnp.vcf_ **-nodes** _15_ **–mem** _62_ **–vcores** _48_ 
+Hadoop jar HalvadeWithLibs.jar **–I** _/halvade/in/_ **-O** _/halvade/out/_ **-B** _/halvade/bin.tar.gz_ **-R** _/halvade/ref/hg19_ **-D** _/halvade/dbsnp/dbsnp.vcf_ **-nodes** _16_ **–mem** _128_ **–vcores** _24_ 
 
 ## DESCRIPTION
 Halvade is a Hadoop MapReduce implementation of the best practices pipeline for DNA seq from Broad Institute. This program supports both DNA seq and Exome seq analysis, the output are the vcf files for each region. This program can only be run with Hadoop on either a local cluster or Amazon EMR. The GATK only works with Java v1.7 or newer so this should be installed on every node. If this is not the default Java you should use the **–J** option to set the location of the Java v1.7 binary.
