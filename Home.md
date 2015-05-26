@@ -1,5 +1,11 @@
 #Getting started
 
+## Recipes
+For the DNA-seq pipeline recipe go [here](https://github.com/ddcap/halvade/wiki/Recipe:-DNA-seq-with-Halvade-on-a-local-Hadoop-cluster).
+
+For the RNA-seq pipeline recipe go [here](https://github.com/ddcap/halvade/wiki/Recipe:-RNA-seq-with-Halvade-on-a-local-Hadoop-cluster).
+
+
 ##Preparing reference for Halvade
 To run Halvade a reference is needed for both GATK and BWA and a SNP database is required for the base quality score recalibration step. In Halvade, the hg19 reference is used, the files can be found in the [GATK resource bundle](ftp://ftp.broadinstitute.org/bundle/2.8/hg19/).
 GATK requires the fasta file containing all sepparate chromosomes and corresponding fasta index and dictionary file, the files needed are:
