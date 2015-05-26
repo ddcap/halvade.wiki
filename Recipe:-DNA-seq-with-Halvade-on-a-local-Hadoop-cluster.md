@@ -182,6 +182,8 @@ If your reference is distributed on each node or accessible by each node in a di
 
     refdir="/lustre/<username>/halvade/ref/"
 
+Where _/lustre/<username>/halvade/ref/_ contains the BWA reference, the fasta reference and the dbSNP file.
+
 ### Using Amazon AWS
 When using Amazon AWS, you need to have the AWS Command Line Interface installed, [see here](http://aws.amazon.com/cli/). All referenecs and Halvade files should be present on your Amazon S3 Bucket using Amazon Web Services (AWS) or a S3 tool, e.g.  s3cmd ([link](http://s3tools.org/s3cmd)).
 Additionally, you need to add these EMR configurations to the _halvade.config_ file, if your bucket is called _examplebucket_ and the files are stored in the _halvade_ directory:
