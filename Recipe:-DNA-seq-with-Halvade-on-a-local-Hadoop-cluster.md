@@ -202,4 +202,4 @@ Now everything has been set and running Halvade can be done with this command:
 
     ./runHalvade.py
 
-When Halvade is finished, a vcf file will be created called _/user/<username>/halvade/out/merge/HalvadeCombined.vcf_ which contains all called variants.
+When Halvade is finished, a vcf file will be created called _/user/\<username\>/halvade/out/merge/HalvadeCombined.vcf_ which contains all called variants.
