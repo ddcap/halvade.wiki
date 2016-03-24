@@ -13,8 +13,8 @@ Preprocessing the fastq files will interleave the paired-end reads and split the
 ## PERFORMANCE
 For better performance it is advised to increase the Java heap memory for the hadoop command, depending on the Hadoop version set these to e.g. 32GB:
 
-* export HADOOP_OPTS="-Xmx32g"
-* export HADOOP_HEAPSIZE=32768
+    export HADOOP_OPTS="-Xmx32g"
+    export HADOOP_HEAPSIZE=32768
 
 ## OPTIONS
     Argument   | Description
