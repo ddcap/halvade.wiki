@@ -10,6 +10,11 @@ Hadoop jar HalvadeUploaderWithLibs.jar **–1** _/dir/to/input.manifest_ **-O** 
 ## DESCRIPTION
 Preprocessing the fastq files will interleave the paired-end reads and split the files in pieces of 60MB (by default, can be changed with the **-size** option). The Halvade Uploader will automatically upload these preprocessed files to HDFS or S3 depending on the output directory. 
 
+## PERFORMANCE
+For better performance it is advised to increase the Java heap memory for the hadoop command, depending on the Hadoop version set these to e.g. 32GB:
+export HADOOP_OPTS="-Xmx32g"
+export HADOOP_HEAPSIZE=32768
+
 ## OPTIONS
     Argument   | Description
 ------------- | -------------
