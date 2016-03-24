@@ -149,6 +149,11 @@ The input data needs to be preprocessed and stored onto HDFS, this is done with 
 
     $ hadoop jar HalvadeUploaderWithLibs.jar -1 ERR194147_1.fastq.gz -2 ERR194147_2.fastq.gz -O /user/<username>/halvade/in/ -t 2
 
+For better performance it is advised to increase the Java heap memory for the hadoop command, depending on the Hadoop version set these to e.g. 32GB:
+
+    $ export HADOOP_OPTS="-Xmx32g"
+    $ export HADOOP_HEAPSIZE=32768
+
 If a different distributed filesystem like Lustre or GPFS is used instead of HDFS, to make sure that Halvade doesn't download the reference to local scratch, just add these files:
 
 For the BWA and GATK reference you need to make these 2 files, based on the fasta filename, e.g. _ucsc.hg19.fasta_:
